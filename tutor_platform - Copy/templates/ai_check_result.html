@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-4">Kết quả đánh giá AI</h3>
+
+<div class="card mb-4">
+  <div class="card-header">Bài đăng: {{ post.subject }} — {{ post.grade_level }}</div>
+  <div class="card-body">
+    <p><strong>Thời gian mong muốn:</strong> {{ post.desired_time }}</p>
+    {% if post.criteria_text %}<p><strong>Tiêu chí thêm:</strong> {{ post.criteria_text }}</p>{% endif %}
+    {% if post.budget %}<p><strong>Ngân sách:</strong> {{ "{:,}".format(post.budget) }} VNĐ/buổi</p>{% endif %}
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header">🤖 Nhận xét của AI</div>
+  <div class="card-body" style="white-space: pre-line;">{{ note }}</div>
+</div>
+
+<div class="d-flex gap-2">
+  <form method="POST" action="{{ url_for('apply_post', post_id=post.id) }}">
+    <input type="hidden" name="use_ai_draft" value="1">
+    <button type="submit" class="btn btn-brand">💬 Vẫn nhắn tin ứng tuyển (AI soạn tin giới thiệu)</button>
+  </form>
+  <a href="{{ url_for('browse_posts') }}" class="btn btn-outline-secondary">Quay lại danh sách</a>
+</div>
+{% endblock %}

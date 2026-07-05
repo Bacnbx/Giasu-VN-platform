@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-4">Chọn gia sư</h3>
+
+{% if not my_posts %}
+<div class="alert alert-warning">Bạn cần <a href="{{ url_for('new_post') }}">đăng tin tìm gia sư</a> trước khi mời gia sư.</div>
+{% endif %}
+
+<div class="row g-3">
+  {% for t in tutors %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        {% set t_avg, t_count = get_rating_summary(t.user_id) %}
+        <h5 class="card-title">
+          {{ t.user.name }}
+          {% if t_avg %}<span class="badge bg-warning text-dark">⭐ {{ t_avg }} ({{ t_count }})</span>{% endif %}
+        </h5>
+        <p class="mb-1"><strong>Bằng cấp:</strong> {{ t.degree }}</p>
+        <p class="mb-1"><strong>Môn dạy:</strong> {{ t.subjects }}</p>
+        <p class="mb-1"><strong>Mục tiêu:</strong> {{ t.goals }}</p>
+        <p class="mb-1"><strong>Lịch dạy:</strong> {{ t.schedule_desc }}</p>
+        <p class="mb-2"><strong>Học phí:</strong> {{ "{:,}".format(t.fee_per_session) }} VNĐ/buổi</p>
+
+        {% if my_posts %}
+        <form method="POST" action="{{ url_for('invite_tutor', tutor_user_id=t.user_id) }}" class="d-flex gap-2">
+          <select name="post_id" class="form-select form-select-sm" required>
+            {% for p in my_posts %}
+            <option value="{{ p.id }}">{{ p.subject }} - {{ p.grade_level }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-brand btn-sm text-nowrap">💬 Nhắn tin</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">Chưa có gia sư nào đăng ký.</p>
+  {% endfor %}
+</div>
+{% endblock %}

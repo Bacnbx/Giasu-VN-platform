@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-4">🤖 AI hỗ trợ học tập — {{ cls.subject }}</h3>
+
+<form method="POST" class="mb-4">
+  <div class="mb-3">
+    <label class="form-label">Câu hỏi của bạn</label>
+    <textarea class="form-control" name="question" rows="3" required>{{ question }}</textarea>
+  </div>
+  <button type="submit" class="btn btn-brand">Hỏi AI</button>
+  <a href="{{ url_for('class_detail', class_id=cls.id) }}" class="btn btn-outline-secondary">Quay lại lớp học</a>
+</form>
+
+{% if answer %}
+<div class="card">
+  <div class="card-header">Trả lời của AI</div>
+  <div class="card-body" style="white-space: pre-line;">{{ answer }}</div>
+</div>
+{% endif %}
+{% endblock %}

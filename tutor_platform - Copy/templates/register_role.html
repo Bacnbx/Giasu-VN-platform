@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4 text-center">Bạn muốn đăng ký với vai trò nào?</h2>
+<div class="row justify-content-center g-4">
+  <div class="col-md-4">
+    <a href="{{ url_for('register_tutor') }}" class="text-decoration-none text-dark">
+      <div class="card role-card h-100 text-center p-4">
+        <div style="font-size: 3rem;">🧑‍🏫</div>
+        <h4 class="mt-2">Đăng ký làm Gia sư</h4>
+        <p class="text-muted">Khai bằng cấp, mục tiêu, phương thức liên lạc, lịch dạy và học phí.</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{{ url_for('register_student') }}" class="text-decoration-none text-dark">
+      <div class="card role-card h-100 text-center p-4">
+        <div style="font-size: 3rem;">🎓</div>
+        <h4 class="mt-2">Đăng ký Học viên / Phụ huynh</h4>
+        <p class="text-muted">Khai phương thức liên lạc, môn học, lớp/cấp học và thời gian mong muốn.</p>
+      </div>
+    </a>
+  </div>
+</div>
+{% endblock %}

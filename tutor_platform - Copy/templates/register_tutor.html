@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header">Đăng ký làm Gia sư</div>
+      <div class="card-body">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Họ và tên</label>
+            <input type="text" class="form-control" name="name" required>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" name="email" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Mật khẩu</label>
+              <input type="password" class="form-control" name="password" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Bằng cấp / Chứng chỉ</label>
+            <textarea class="form-control" name="degree" rows="2" placeholder="VD: Cử nhân Sư phạm Toán - ĐHSP TPHCM, IELTS 8.0..." required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Môn có thể dạy</label>
+            <input type="text" class="form-control" name="subjects" placeholder="VD: Toán, Lý cấp 2-3" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mục tiêu giảng dạy</label>
+            <textarea class="form-control" name="goals" rows="2" placeholder="VD: Giúp học sinh nắm chắc nền tảng, luyện thi vào 10..." required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Phương thức liên lạc (Zalo/SĐT/Email...)</label>
+            <input type="text" class="form-control" name="contact_method" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Thời khoá biểu mong muốn</label>
+            <textarea class="form-control" name="schedule_desc" rows="2" placeholder="VD: Tối thứ 2-4-6, 19h-21h" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Học phí mong muốn (VNĐ / buổi)</label>
+            <input type="number" class="form-control" name="fee_per_session" min="0" required>
+          </div>
+          <button type="submit" class="btn btn-brand w-100">Đăng ký</button>
+        </form>
+        <p class="text-center mt-3 mb-0">Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng nhập</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

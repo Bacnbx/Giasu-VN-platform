@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Trao đổi với {{ counterpart.name }}</h3>
+<p class="text-muted">Bài đăng: {{ match.post.subject }} — {{ match.post.grade_level }} | Trạng thái: <span class="badge bg-secondary">{{ match.status }}</span></p>
+
+<div class="chat-box mb-3">
+  {% for m in messages %}
+    {% if m.is_ai %}
+      <div class="msg ai">🤖 {{ m.content }}</div>
+    {% elif m.sender_id == current_user.id %}
+      <div class="msg mine">{{ m.content }}</div>
+    {% else %}
+      <div class="msg theirs">{{ m.content }}</div>
+    {% endif %}
+    <div style="clear: both;"></div>
+  {% endfor %}
+</div>
+
+<form method="POST" class="d-flex gap-2 mb-4">
+  <input type="text" name="content" class="form-control" placeholder="Nhập tin nhắn..." required>
+  <button type="submit" class="btn btn-brand">Gửi</button>
+</form>
+
+<div class="card">
+  <div class="card-header">Chốt gia sư</div>
+  <div class="card-body">
+    <p>
+      Gia sư xác nhận: {{ "✅" if match.tutor_confirmed else "⏳" }} &nbsp;|&nbsp;
+      Phụ huynh/học viên xác nhận: {{ "✅" if match.parent_confirmed else "⏳" }}
+    </p>
+    {% if match.status != 'confirmed' and match.status != 'unlocked' %}
+    <form method="POST" action="{{ url_for('confirm_match', match_id=match.id) }}">
+      <button type="submit" class="btn btn-accent">✅ Tôi đồng ý chốt gia sư này</button>
+    </form>
+    {% endif %}
+
+    {% if match.status == 'confirmed' %}
+    <hr>
+    <p>Để mở khoá thông tin liên hệ, mỗi bên cần hoàn tất bước xác nhận (phí nhỏ hoặc xem quảng cáo — mô phỏng):</p>
+    <p>
+      Gia sư đã mở khoá: {{ "✅" if match.tutor_paid_unlock else "⏳" }} &nbsp;|&nbsp;
+      Phụ huynh/học viên đã mở khoá: {{ "✅" if match.parent_paid_unlock else "⏳" }}
+    </p>
+    <form method="POST" action="{{ url_for('unlock_contact', match_id=match.id) }}">
+      <button type="submit" class="btn btn-brand">
+        💳 Thanh toán {{ "{:,}".format(unlock_fee) }} VNĐ / 🎬 Xem quảng cáo để mở khoá liên hệ
+      </button>
+    </form>
+    {% endif %}
+
+    {% if match.status == 'unlocked' %}
+    <div class="alert alert-success mb-0">🎉 Đã mở khoá liên hệ và tạo lớp học. Xem trong Tổng quan &gt; Lớp đang học/dạy.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

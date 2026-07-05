@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-1">Đánh giá {{ counterpart_label }}: {{ counterpart.name }}</h3>
+<p class="text-muted mb-4">Lớp: {{ cls.subject }}</p>
+
+{% if not can_review %}
+<div class="alert alert-warning">
+  Cần có ít nhất 1 buổi học đã được <strong>cả hai bên</strong> xác nhận "Đã học" trong lớp này trước khi có thể đánh giá.
+</div>
+{% endif %}
+
+<div class="card mb-4">
+  <div class="card-header">{{ "Chỉnh sửa đánh giá của bạn" if my_review else "Gửi đánh giá của bạn" }}</div>
+  <div class="card-body">
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Số sao</label><br>
+        {% for i in range(1, 6) %}
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="rating" id="star{{ i }}" value="{{ i }}"
+            {% if my_review and my_review.rating == i %}checked{% elif not my_review and i == 5 %}checked{% endif %} required>
+          <label class="form-check-label" for="star{{ i }}">{{ i }} ⭐</label>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Nhận xét (không bắt buộc)</label>
+        <textarea class="form-control" name="comment" rows="3">{{ my_review.comment if my_review else "" }}</textarea>
+      </div>
+      <button type="submit" class="btn btn-brand" {{ "disabled" if not can_review else "" }}>
+        {{ "Cập nhật đánh giá" if my_review else "Gửi đánh giá" }}
+      </button>
+      <a href="{{ url_for('class_detail', class_id=cls.id) }}" class="btn btn-outline-secondary">Quay lại lớp học</a>
+    </form>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header">Điểm trung bình của {{ counterpart.name }}</div>
+  <div class="card-body">
+    {% if avg %}
+      <h4>⭐ {{ avg }} / 5 <span class="text-muted fs-6">({{ count }} lượt đánh giá)</span></h4>
+    {% else %}
+      <p class="text-muted mb-0">Chưa có đánh giá nào.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if counterpart_review %}
+<div class="card">
+  <div class="card-header">{{ counterpart.name }} đã đánh giá bạn</div>
+  <div class="card-body">
+    <h5>⭐ {{ counterpart_review.rating }} / 5</h5>
+    {% if counterpart_review.comment %}<p class="mb-0">{{ counterpart_review.comment }}</p>{% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

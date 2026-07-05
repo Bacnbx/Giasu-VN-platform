@@ -1,0 +1,104 @@
+:root {
+  --brand: #2f5fa8;
+  --brand-dark: #1f3f73;
+  --accent: #f2994a;
+}
+
+body {
+  background: #f5f7fb;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.app-navbar {
+  background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+}
+
+.card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(20, 30, 60, 0.06);
+}
+
+.card-header {
+  border-radius: 14px 14px 0 0 !important;
+  background: #eef2fb;
+  font-weight: 600;
+}
+
+.btn-brand {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.btn-brand:hover {
+  background: var(--brand-dark);
+  color: #fff;
+}
+
+.btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-accent:hover {
+  background: #d97f30;
+  color: #fff;
+}
+
+.badge-status {
+  font-size: 0.8rem;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--brand), #6a8fd8);
+  color: white;
+  border-radius: 18px;
+  padding: 3rem 2rem;
+}
+
+.role-card {
+  transition: transform 0.15s ease;
+  cursor: pointer;
+}
+.role-card:hover {
+  transform: translateY(-4px);
+}
+
+.chat-box {
+  max-height: 420px;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid #e3e8f2;
+}
+
+.msg {
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  max-width: 75%;
+  clear: both;
+}
+
+.msg.mine {
+  background: var(--brand);
+  color: white;
+  float: right;
+}
+
+.msg.theirs {
+  background: #eef1f7;
+  float: left;
+}
+
+.msg.ai {
+  background: #fff3e0;
+  border: 1px dashed var(--accent);
+  float: none;
+  max-width: 100%;
+}
+
+.session-row.done {
+  background: #eafbea;
+}

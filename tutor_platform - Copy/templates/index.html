@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero text-center mb-4">
+  <h1 class="fw-bold">Kết nối Gia sư & Học viên, có AI đồng hành</h1>
+  <p class="lead mb-4">Đăng ký làm gia sư hoặc tìm gia sư phù hợp — AI hỗ trợ đánh giá độ phù hợp, giải thích lý thuyết và tính học phí.</p>
+  <a href="{{ url_for('register_role') }}" class="btn btn-light btn-lg me-2">Bắt đầu ngay</a>
+  <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Đăng nhập</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">1. Đăng ký & Hồ sơ</h5>
+        <p class="card-text">Gia sư khai bằng cấp, mục tiêu, phương thức liên lạc, lịch dạy và học phí. Phụ huynh/học viên khai môn học, lớp, thời gian mong muốn.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">2. Ghép nối bằng AI</h5>
+        <p class="card-text">Gia sư xem lớp mới, nhờ AI đánh giá mức độ phù hợp, nhắn tin và chốt học ngay trong web.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">3. Học & Quản lý lớp</h5>
+        <p class="card-text">Lịch học, bài tập, liên kết Google Meet/Zoom, nhắc thu học phí định kỳ và AI hỗ trợ ôn tập cho học sinh.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

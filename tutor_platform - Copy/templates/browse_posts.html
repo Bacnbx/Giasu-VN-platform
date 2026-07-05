@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-4">Lớp mới có thể nhận</h3>
+
+<div class="row g-3">
+  {% for post in posts %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        {% set p_avg, p_count = get_rating_summary(post.student_id) %}
+        <h5 class="card-title">
+          {{ post.subject }} — {{ post.grade_level }}
+          {% if p_avg %}<span class="badge bg-warning text-dark">⭐ {{ p_avg }} ({{ p_count }})</span>{% endif %}
+        </h5>
+        <p class="mb-1 text-muted">Đăng bởi: {{ post.student.name }}{% if not p_avg %} (chưa có đánh giá){% endif %}</p>
+        <p class="mb-1"><strong>Thời gian mong muốn:</strong> {{ post.desired_time }}</p>
+        {% if post.criteria_text %}<p class="mb-1"><strong>Tiêu chí thêm:</strong> {{ post.criteria_text }}</p>{% endif %}
+        {% if post.budget %}<p class="mb-2"><strong>Ngân sách:</strong> {{ "{:,}".format(post.budget) }} VNĐ/buổi</p>{% endif %}
+
+        <div class="d-flex gap-2 flex-wrap mt-3">
+          <a href="{{ url_for('ai_check_post', post_id=post.id) }}" class="btn btn-outline-accent btn-sm">🤖 Nhờ AI xem có phù hợp không</a>
+
+          <form method="POST" action="{{ url_for('apply_post', post_id=post.id) }}" class="d-flex gap-2 align-items-center">
+            <input type="hidden" name="use_ai_draft" value="1">
+            <button type="submit" class="btn btn-brand btn-sm">💬 Nhắn tin ứng tuyển (AI soạn hộ)</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">Hiện chưa có lớp mới nào.</p>
+  {% endfor %}
+</div>
+{% endblock %}
